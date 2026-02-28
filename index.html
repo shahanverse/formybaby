@@ -84,6 +84,81 @@ canvas {
   top: 0;
   left: 0;
 }
+
+/* Coupon Modal */
+.coupon-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.5s ease;
+  z-index: 9999;
+}
+
+.coupon-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.coupon-box {
+  background: linear-gradient(135deg, #ff4da6, #ff1a75);
+  padding: 40px 30px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(255,0,100,0.5);
+  color: white;
+  max-width: 320px;
+  animation: fadeIn 0.8s ease;
+}
+
+.coupon-box h2 {
+  margin: 0 0 15px;
+  font-size: 1.8rem;
+}
+
+.coupon-box p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+}
+
+.coupon-box button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: white;
+  color: #ff1a75;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Mini Coupon */
+.mini-coupon {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: linear-gradient(135deg, #ff4da6, #ff1a75);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 25px rgba(255,0,100,0.4);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.4s ease;
+  z-index: 9999;
+}
+
+.mini-coupon.active {
+  opacity: 1;
+  transform: translateY(0);
+}
 </style>
 </head>
 <body>
@@ -113,10 +188,26 @@ you’ll always be my little baby 🥹💌</p>
   </div>
 </div>
 
+<!-- Big Coupon Modal -->
+<div class="coupon-modal" id="couponModal">
+  <div class="coupon-box">
+    <h2>Free Kisses Coupon 💋</h2>
+    <p>Redeemable anytime.<br>
+    Unlimited uses.<br>
+    No expiry date.</p>
+    <button onclick="closeCoupon()">Claim Now 😌</button>
+  </div>
+</div>
+
+<!-- Mini Floating Coupon -->
+<div class="mini-coupon" id="miniCoupon">
+  💋 Free Kisses Coupon Activated
+</div>
+
 <canvas id="confetti"></canvas>
 
 <script>
-const targetDate = new Date("2026-03-01T00:00:00").getTime(); // change only when needed
+const targetDate = new Date("February 1, 2026 12:00:00 AM").getTime();
 
 const countdownEl = document.getElementById("countdown");
 const card = document.getElementById("card");
@@ -132,6 +223,7 @@ function showCard() {
   card.style.display = "block";
 
   setTimeout(startConfetti, 300);
+  setTimeout(showCoupon, 5000);
 }
 
 function startCountdown() {
@@ -156,7 +248,26 @@ function startCountdown() {
 
 startCountdown();
 
-/* Romantic Confetti Rain */
+function showCoupon() {
+  document.getElementById("couponModal").classList.add("active");
+}
+
+function closeCoupon() {
+  document.getElementById("couponModal").classList.remove("active");
+
+  setTimeout(() => {
+    const mini = document.getElementById("miniCoupon");
+    mini.classList.add("active");
+
+    // Hide after 4 seconds
+    setTimeout(() => {
+      mini.classList.remove("active");
+    }, 6000);
+
+  }, 400);
+}
+
+/* Confetti */
 function startConfetti() {
   if (confettiStarted) return;
   confettiStarted = true;
@@ -186,9 +297,7 @@ function startConfetti() {
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    for (let i = 0; i < pieces.length; i++) {
-      const p = pieces[i];
-
+    for (let p of pieces) {
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = p.color;
