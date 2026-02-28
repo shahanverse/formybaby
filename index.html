@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love 🌙</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #2b0a3d, #5e0b3d, #a4133c);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  color: white;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.main-title {
+  margin-top: 40px;
+  font-size: 2.7rem;
+  color: #ffd6f6;
+  text-shadow: 0 0 15px rgba(255, 105, 180, 0.7);
+}
+
+#countdown {
+  font-size: 2rem;
+  margin-top: 40vh;
+  color: #ffd6f6;
+  text-shadow: 0 0 12px rgba(255, 105, 180, 0.8);
+}
+
+.card {
+  display: none;
+  padding: 40px 20px;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+.photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 60px 0;
+  gap: 30px;
+}
+
+.photo.right {
+  flex-direction: row-reverse;
+}
+
+.photo img {
+  width: 240px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.photo p {
+  max-width: 240px;
+  font-size: 1.1rem;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 18px;
+  color: #ffeaf7;
+  box-shadow: 0 0 20px rgba(255, 0, 100, 0.3);
+  white-space: pre-line;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: scale(0.95);}
+  to {opacity: 1; transform: scale(1);}
+}
+
+canvas {
+  position: fixed;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+}
+</style>
+</head>
+<body>
+
+<div id="countdown"></div>
+
+<div class="card" id="card">
+  <h1 class="main-title">Happy 20th Birthday, My Love 😭🌙💖</h1>
+
+  <div class="photo right">
+    <img src="images/plus.jpeg" alt="">
+    <p>We were just two Plus Two kids who had no idea how important we would become to each other🥹💎</p>
+  </div>
+
+  <div class="photo">
+    <img src="images/grow.jpeg" alt="">
+    <p>We are not just in love.
+We are growing — side by side — becoming better, together🤍</p>
+  </div>
+
+  <div class="photo right">
+    <img src="images/20.jpeg" alt="">
+    <p>20 years of you.
+And I’m so grateful I get to grow beside you.
+No matter how much you grow, how strong you become…
+you’ll always be my little baby 🥹💌</p>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+const targetDate = new Date("2026-03-01T00:00:00").getTime(); // change only when needed
+
+const countdownEl = document.getElementById("countdown");
+const card = document.getElementById("card");
+
+let cardShown = false;
+let confettiStarted = false;
+
+function showCard() {
+  if (cardShown) return;
+  cardShown = true;
+
+  countdownEl.style.display = "none";
+  card.style.display = "block";
+
+  setTimeout(startConfetti, 300);
+}
+
+function startCountdown() {
+  const timer = setInterval(() => {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+      clearInterval(timer);
+      countdownEl.innerHTML = "";
+      setTimeout(showCard, 300);
+      return;
+    }
+
+    const hours = Math.floor((distance % (1000*60*60*24)) / (1000*60*60));
+    const minutes = Math.floor((distance % (1000*60*60)) / (1000*60));
+    const seconds = Math.floor((distance % (1000*60)) / 1000);
+
+    countdownEl.innerHTML = `🌙 ${hours}h ${minutes}m ${seconds}s 💎`;
+  }, 1000);
+}
+
+startCountdown();
+
+/* Romantic Confetti Rain */
+function startConfetti() {
+  if (confettiStarted) return;
+  confettiStarted = true;
+
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  resizeCanvas();
+  window.addEventListener("resize", resizeCanvas);
+
+  const pieces = [];
+
+  for (let i = 0; i < 70; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      color: `hsl(${Math.random() * 360}, 80%, 65%)`
+    });
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let i = 0; i < pieces.length; i++) {
+      const p = pieces[i];
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+
+      p.y += 1.5;
+
+      if (p.y > canvas.height) {
+        p.y = -10;
+        p.x = Math.random() * canvas.width;
+      }
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+}
+</script>
+
+</body>
+</html>
